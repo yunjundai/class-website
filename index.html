@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>班級網頁・溫馨校園小天地</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 頂部跑馬燈 -->
+  <div id="marquee-bar" class="marquee-bar">
+    <span class="marquee-label">最新快報</span>
+    <div class="marquee-track-wrap">
+      <div id="marquee-text" class="marquee-track">載入班級最新訊息中...</div>
+    </div>
+  </div>
+
+  <!-- 導覽列 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">🌻</div>
+        <div class="brand-text">
+          <span id="nav-class-name" class="brand-title">五年三班・向日葵樂園</span>
+          <span id="nav-school-sub" class="brand-sub">陽光國民小學 ・ 115 學年度第一學期</span>
+        </div>
+      </a>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#news-contact">📢 公告與聯絡簿</a></li>
+        <li><a href="#albums">📷 班級相簿</a></li>
+        <li><a href="#schedule">📅 課表與行事曆</a></li>
+        <li><a href="#about">🌟 班級與榮譽榜</a></li>
+        <li><a href="#resources">📁 學習資源</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="admin.html" class="btn btn-soft btn-sm">⚙️ 老師後台</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="展開選單">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 班級看板 -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span>🏫</span>
+              <span id="hero-school-year">陽光國民小學 ・ 115 學年度第一學期</span>
+            </div>
+            <h1 id="hero-class-name" class="hero-title">五年三班・向日葵樂園</h1>
+            <p id="hero-motto" class="hero-motto">每天進步一點點，一起在快樂中學習、在合作中成長！</p>
+            <div class="hero-cta">
+              <a href="#albums" class="btn btn-white">📷 瀏覽班級相簿</a>
+              <a href="#news-contact" class="btn btn-ghost">📝 今日聯絡簿</a>
+              <a id="hero-drive-link" href="#" target="_blank" rel="noopener" class="btn btn-ghost">☁️ 開啟 Google Drive</a>
+            </div>
+          </div>
+
+          <div class="hero-board">
+            <div id="hero-countdown" class="hero-countdown">
+              <div>
+                <div class="countdown-label">⏳ 下一場重要日程倒數</div>
+                <div id="countdown-title" class="countdown-event">載入中...</div>
+              </div>
+              <div class="countdown-days">
+                <strong id="countdown-num">-</strong>
+                <span>天</span>
+              </div>
+            </div>
+
+            <div class="hero-stats-grid">
+              <div class="hero-stat-item">
+                <div id="stat-announcements" class="stat-num">0</div>
+                <div class="stat-txt">最新公告</div>
+              </div>
+              <div class="hero-stat-item">
+                <div id="stat-albums" class="stat-num">0</div>
+                <div class="stat-txt">精彩相簿</div>
+              </div>
+              <div class="hero-stat-item">
+                <div id="stat-homework" class="stat-num">0</div>
+                <div class="stat-txt">今日作業</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最新公告 & 聯絡簿 -->
+    <section id="news-contact" class="section">
+      <div class="container">
+        <div class="two-col-grid">
+          <!-- 左側：最新公告 -->
+          <div>
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon icon-coral">📢</div>
+                <div>
+                  <h2 class="section-title">最新班級公告</h2>
+                  <p class="section-subtitle">點擊公告可查看完整說明與注意事項</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div id="announcement-filters" class="filter-pills" style="margin-bottom: 16px;"></div>
+              <div id="announcement-list" class="announcement-list"></div>
+            </div>
+          </div>
+
+          <!-- 右側：每日聯絡簿 -->
+          <div>
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon icon-mint">📝</div>
+                <div>
+                  <h2 class="section-title">電子聯絡簿</h2>
+                  <p class="section-subtitle">完成一項就打勾，自動記錄在您的裝置</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-book-card">
+              <div class="contact-book-header">
+                <div>
+                  <strong style="color: var(--primary-dark); font-size: 1.02rem;">📖 回家作業與叮嚀</strong>
+                  <div id="cb-progress-text" style="font-size: 0.78rem; color: var(--text-sub);">已完成 0 / 0 項</div>
+                </div>
+                <select id="cb-date-select" class="contact-date-select" aria-label="選擇聯絡簿日期"></select>
+              </div>
+              <ul id="homework-list" class="homework-list"></ul>
+              <div id="contact-note-box" class="contact-note-box">
+                <strong>💡 老師小叮嚀</strong>
+                <span id="contact-note-text">無特別事項</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Drive 班級相簿 -->
+    <section id="albums" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon icon-sun">📷</div>
+            <div>
+              <h2 class="section-title">Google Drive 班級相簿</h2>
+              <p class="section-subtitle">自動連動雲端資料夾，支援子資料夾分類與燈箱放大預覽</p>
+            </div>
+          </div>
+
+          <div class="album-toolbar" style="margin-bottom: 0;">
+            <button id="btn-mode-gallery" class="btn btn-primary btn-sm">🖼️ 相簿卡片檢視</button>
+            <button id="btn-mode-drive-embed" class="btn btn-outline btn-sm">☁️ 直接預覽雲端資料夾</button>
+            <button id="btn-refresh-albums" class="btn btn-soft btn-sm">🔄 重新整理</button>
+          </div>
+        </div>
+
+        <!-- 雲端連動狀態列 -->
+        <div id="drive-status-banner" class="drive-status-banner">
+          <div class="drive-status-info">
+            <span id="drive-status-dot" class="status-dot"></span>
+            <span id="drive-status-text">正在確認 Google Drive 相簿連線狀態...</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="banner-drive-open" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">開啟雲端資料夾 ↗</a>
+            <a href="admin.html#cloud" class="btn btn-soft btn-sm">前往後台設定 GAS</a>
+          </div>
+        </div>
+
+        <!-- 檢視模式 A：精美相簿與燈箱 -->
+        <div id="album-gallery-view">
+          <!-- 相簿清單視圖 -->
+          <div id="album-list-container">
+            <div id="album-grid" class="album-grid"></div>
+          </div>
+
+          <!-- 單一相簿照片牆視圖 -->
+          <div id="album-detail-container" style="display: none;">
+            <div class="album-detail-header">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <button id="btn-back-albums" class="btn btn-outline btn-sm">← 返回所有相簿</button>
+                <div>
+                  <h3 id="detail-album-title" style="margin:0; font-family:var(--font-display);">相簿標題</h3>
+                  <div id="detail-album-meta" style="font-size:0.82rem; color:var(--text-sub);"></div>
+                </div>
+              </div>
+              <button id="btn-start-slideshow" class="btn btn-secondary btn-sm">▶ 幻燈片播放</button>
+            </div>
+            <div id="photo-grid" class="photo-grid"></div>
+          </div>
+        </div>
+
+        <!-- 檢視模式 B：Google Drive 原生資料夾即時內嵌預覽 -->
+        <div id="album-embed-view" style="display: none;">
+          <div class="drive-embed-box">
+            <div class="drive-embed-top">
+              <span>☁️ <strong>即時預覽您的 Google Drive 公開資料夾</strong>（若未顯示內容，請確認資料夾已設為「知道連結的使用者皆可檢視」）</span>
+              <a id="embed-open-drive" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">在新分頁開啟 Google Drive ↗</a>
+            </div>
+            <iframe id="drive-embed-iframe" class="drive-embed-frame" title="Google Drive 班級相簿資料夾" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 週課表 & 活動行事曆 -->
+    <section id="schedule" class="section">
+      <div class="container">
+        <div class="schedule-calendar-grid">
+          <!-- 週課表 -->
+          <div>
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon icon-sky">📚</div>
+                <div>
+                  <h2 class="section-title">每週班級課表</h2>
+                  <p class="section-subtitle">自動標示今日課表，提醒孩子準備課本與用具</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="timetable-wrap">
+                <table id="timetable" class="timetable"></table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 行事曆與活動 -->
+          <div>
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon icon-sun">📅</div>
+                <div>
+                  <h2 class="section-title">班級行事曆</h2>
+                  <p class="section-subtitle">重要考試、校外教學與班級活動一覽</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="calendar-header">
+                <button id="cal-prev" class="btn btn-outline btn-sm" aria-label="上個月">‹</button>
+                <div id="cal-month-title" class="calendar-month-title">2026 年 12 月</div>
+                <button id="cal-next" class="btn btn-outline btn-sm" aria-label="下個月">›</button>
+              </div>
+              <div id="calendar-grid" class="calendar-grid"></div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--text-sub); margin-bottom:10px;">📌 近期重要日程</div>
+              <div id="event-list" class="event-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 班級介紹、幹部名單 & 榮譽榜 -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <!-- 導師的話 + 幹部名單 -->
+          <div>
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon icon-mint">👩‍🏫</div>
+                <div>
+                  <h2 class="section-title">班級介紹與小幹部</h2>
+                  <p class="section-subtitle">認識導師與熱心服務的班級幹部</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="teacher-card">
+                <div id="teacher-avatar" class="teacher-avatar">👩‍🏫</div>
+                <div class="teacher-bio">
+                  <h3 id="teacher-name">林小晴 老師</h3>
+                  <div id="teacher-role" class="teacher-role">班級導師</div>
+                  <p id="teacher-message" class="teacher-message"></p>
+                  <div id="teacher-email" style="margin-top:8px; font-size:0.84rem; color:var(--primary);"></div>
+                </div>
+              </div>
+              <div style="font-weight:700; font-size:0.92rem; margin-bottom:12px; color:var(--text-main);">🎖️ 本學期班級幹部名單</div>
+              <div id="officers-grid" class="officers-grid"></div>
+            </div>
+          </div>
+
+          <!-- 榮譽榜 -->
+          <div>
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon icon-sun">🏆</div>
+                <div>
+                  <h2 class="section-title">閃亮榮譽榜</h2>
+                  <p class="section-subtitle">為孩子們的每一次努力與進步喝采！</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div id="honor-list" class="honor-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 學習資源與檔案下載 -->
+    <section id="resources" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon icon-lavender">📁</div>
+            <div>
+              <h2 class="section-title">學習資源與檔案下載</h2>
+              <p class="section-subtitle">學習單、考前重點整理、班級表單與精選學習網站</p>
+            </div>
+          </div>
+          <div id="resource-filters" class="filter-pills"></div>
+        </div>
+        <div id="resource-grid" class="resource-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3 id="footer-title">五年三班・向日葵樂園</h3>
+        <p id="footer-sub">由班級導師維護更新 ・ 相簿連動 Google Drive 雲端空間</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">回到頂部 ↑</a>
+        <a id="footer-drive-link" href="#" target="_blank" rel="noopener">Google Drive 相簿</a>
+        <a href="admin.html" class="btn btn-secondary btn-sm">🔐 進入後台管理</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 公告詳情彈窗 -->
+  <div id="announcement-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button id="modal-close-btn" class="modal-close" aria-label="關閉">✕</button>
+      <div id="modal-ann-meta" class="ann-meta" style="margin-bottom:10px;"></div>
+      <h2 id="modal-ann-title" style="margin:0 0 14px; font-family:var(--font-display);"></h2>
+      <div id="modal-ann-content" style="white-space:pre-line; font-size:0.96rem; color:var(--text-main);"></div>
+    </div>
+  </div>
+
+  <!-- 照片燈箱 -->
+  <div id="photo-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true">
+    <div class="lightbox-topbar">
+      <div id="lb-counter" class="lightbox-counter">1 / 1</div>
+      <div class="lightbox-tools">
+        <button id="lb-slideshow" class="lb-btn">▶ 自動播放</button>
+        <a id="lb-open-drive" href="#" target="_blank" rel="noopener" class="lb-btn">☁️ 原圖 / 下載</a>
+        <button id="lb-close" class="lb-btn">✕ 關閉</button>
+      </div>
+    </div>
+    <button id="lb-prev" class="lb-nav lb-prev" aria-label="上一張">‹</button>
+    <div class="lightbox-stage">
+      <img id="lb-img" src="" alt="相片預覽" />
+    </div>
+    <button id="lb-next" class="lb-nav lb-next" aria-label="下一張">›</button>
+    <div id="lb-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

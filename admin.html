@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>班級網頁・後台管理中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- 登入畫面 -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">🔐</div>
+      <h1>老師後台管理中心</h1>
+      <p class="login-sub">請輸入管理員密碼以管理班級網頁與 Google Drive 相簿</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-password">管理員密碼</label>
+          <input id="login-password" type="password" class="form-control" placeholder="請輸入密碼" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" style="color:var(--coral); font-size:0.86rem; margin-bottom:12px; display:none;"></div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%; padding:12px;">登入後台</button>
+      </form>
+
+      <div class="login-hint">
+        💡 <strong>初次使用提示：</strong>預設密碼為 <code>admin1234</code>（登入後可於「雲端與安全設定」修改密碼）。
+        <div style="margin-top:8px;">
+          <a href="index.html">← 返回前台班級首頁</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主後台介面 -->
+  <div id="admin-layout" class="admin-layout" style="display:none;">
+    <!-- 左側選單 -->
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="badge">🌻</div>
+        <div>
+          <strong id="side-class-name">班級網頁後台</strong>
+          <span>管理系統 v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group-title">主控台</div>
+        <button class="side-link active" data-panel="dashboard">📊 總覽儀表板</button>
+        <button class="side-link" data-panel="settings">🏫 網站與導師設定</button>
+
+        <div class="sidebar-group-title">Google Drive 相簿</div>
+        <button class="side-link" data-panel="albums">📷 相簿管理與上傳</button>
+
+        <div class="sidebar-group-title">日常班務</div>
+        <button class="side-link" data-panel="announcements">📢 最新公告管理</button>
+        <button class="side-link" data-panel="contactbook">📝 每日聯絡簿</button>
+        <button class="side-link" data-panel="timetable">📚 每週課表編輯</button>
+        <button class="side-link" data-panel="events">📅 行事曆活動</button>
+        <button class="side-link" data-panel="about">🏆 幹部與榮譽榜</button>
+        <button class="side-link" data-panel="resources">📁 學習資源下載</button>
+
+        <div class="sidebar-group-title">系統</div>
+        <button class="side-link" data-panel="cloud">☁️ GAS 雲端與安全</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm" style="width:100%;">🌐 預覽前台首頁 ↗</a>
+        <button id="btn-logout" class="btn btn-outline btn-sm" style="width:100%; background:transparent; color:#FFF; border-color:rgba(255,255,255,0.28);">登出系統</button>
+      </div>
+    </aside>
+
+    <!-- 右側主內容 -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button id="mobile-side-toggle" class="mobile-side-toggle" aria-label="切換側欄">☰</button>
+          <h2 id="topbar-title" class="topbar-title">總覽儀表板</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="mode-badge" class="mode-badge local">💻 本機預覽模式</span>
+          <button id="btn-global-save" class="btn btn-primary btn-sm">💾 儲存所有變更</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- 1. 總覽儀表板 -->
+        <section id="panel-dashboard" class="admin-panel active">
+          <div class="stat-cards">
+            <div class="stat-card">
+              <div class="stat-card-icon icon-sun">📷</div>
+              <div>
+                <div id="dash-albums" class="stat-card-num">0</div>
+                <div class="stat-card-label">相簿總數</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-coral">📢</div>
+              <div>
+                <div id="dash-anns" class="stat-card-num">0</div>
+                <div class="stat-card-label">班級公告</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-mint">📝</div>
+              <div>
+                <div id="dash-cbs" class="stat-card-num">0</div>
+                <div class="stat-card-label">聯絡簿紀錄</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-sky">📅</div>
+              <div>
+                <div id="dash-events" class="stat-card-num">0</div>
+                <div class="stat-card-label">行事曆活動</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>☁️ Google Drive 連動狀態</h3>
+              <button class="btn btn-soft btn-sm" data-goto="cloud">前往設定 GAS 雲端後端 →</button>
+            </div>
+            <p id="dash-cloud-desc" style="margin:0 0 12px; color:var(--text-sub);"></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" data-goto="albums">📷 管理相簿 / 上傳照片</button>
+              <button class="btn btn-outline btn-sm" data-goto="announcements">📢 發布新公告</button>
+              <button class="btn btn-outline btn-sm" data-goto="contactbook">📝 填寫今日聯絡簿</button>
+              <a id="dash-drive-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">☁️ 開啟綁定的 Drive 資料夾 ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 網站與導師設定 -->
+        <section id="panel-settings" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>🏫 班級網站基本資訊</h3>
+              <button id="btn-save-settings" class="btn btn-primary btn-sm">💾 儲存設定</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">學校名稱</label>
+                <input id="set-schoolName" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">班級名稱</label>
+                <input id="set-className" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">學年度 / 學期</label>
+                <input id="set-academicYear" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">班級標語 / 精神</label>
+                <input id="set-motto" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label class="checkbox-row">
+                  <input id="set-showMarquee" type="checkbox" /> 顯示頂部跑馬燈快報
+                </label>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">跑馬燈文字內容</label>
+                <input id="set-marquee" class="form-control" />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>👩‍🏫 導師介紹設定</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">導師姓名</label>
+                <input id="set-teacherName" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">職稱</label>
+                <input id="set-teacherTitle" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">聯絡 Email</label>
+                <input id="set-teacherEmail" type="email" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">頭像 Emoji（例如 👩‍🏫、👨‍🏫、🌻）</label>
+                <input id="set-teacherAvatarEmoji" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">導師的話</label>
+                <textarea id="set-teacherMessage" class="form-control"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Google Drive 相簿管理與照片上傳 -->
+        <section id="panel-albums" class="admin-panel">
+          <!-- 資料夾綁定 -->
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>🔗 Google Drive 根資料夾綁定</h3>
+              <div style="display:flex; gap:8px;">
+                <button id="btn-sync-albums" class="btn btn-soft btn-sm">🔄 重新整理快取</button>
+                <button id="btn-save-drive-folder" class="btn btn-primary btn-sm">💾 儲存資料夾設定</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Google Drive 資料夾分享網址或資料夾 ID</label>
+              <input id="set-driveFolderInput" class="form-control" placeholder="貼上 https://drive.google.com/drive/folders/..." />
+              <div class="form-help">目前解析的資料夾 ID：<code id="parsed-folder-id"></code>（請確認該資料夾已設為「知道連結的任何人皆可檢視」）</div>
+            </div>
+          </div>
+
+          <!-- 直接上傳照片至 Google Drive -->
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>📤 上傳照片至班級相簿</h3>
+              <span id="upload-mode-tip" class="tag tag-activity">本機測試模式</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">選擇目標相簿</label>
+                <select id="upload-target-album" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">建立新子相簿（選填，建立後會直接加入選單）</label>
+                <div style="display:flex; gap:8px;">
+                  <input id="new-album-name" class="form-control" placeholder="例如：115校外教學" style="flex:1;" />
+                  <button id="btn-create-album" class="btn btn-secondary btn-sm">➕ 建立相簿</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="upload-dropzone" class="upload-dropzone">
+              <div style="font-size:2rem; margin-bottom:6px;">📸</div>
+              <strong>點擊選擇照片，或將多張照片拖曳到此處</strong>
+              <div style="font-size:0.82rem; color:var(--text-sub); margin-top:4px;">支援 JPG / PNG / WebP，上傳前會自動壓縮優化畫質以加速顯示</div>
+              <input id="upload-file-input" type="file" accept="image/*" multiple style="display:none;" />
+            </div>
+
+            <div id="upload-preview-grid" class="upload-preview-grid"></div>
+
+            <div id="upload-progress-area" style="display:none; margin-top:14px;">
+              <div id="upload-progress-text" style="font-size:0.86rem; font-weight:600;">準備上傳...</div>
+              <div class="progress-bar-wrap"><div id="upload-progress-fill" class="progress-bar-fill"></div></div>
+            </div>
+
+            <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
+              <button id="btn-clear-upload" class="btn btn-outline btn-sm">清空待傳清單</button>
+              <button id="btn-start-upload" class="btn btn-primary">☁️ 開始上傳照片</button>
+            </div>
+          </div>
+
+          <!-- 相簿清單管理（隱藏、改名、設封面） -->
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>🗂️ 相簿顯示設定（自訂標題／隱藏相簿／指定封面）</h3>
+            </div>
+            <div id="album-manage-list" class="album-manage-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. 最新公告管理 -->
+        <section id="panel-announcements" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3 id="ann-form-title">➕ 新增班級公告</h3>
+              <button id="btn-ann-reset" class="btn btn-outline btn-sm" style="display:none;">取消編輯</button>
+            </div>
+            <input type="hidden" id="ann-edit-id" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">公告標題</label>
+                <input id="ann-title" class="form-control" placeholder="輸入公告標題" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">分類</label>
+                <select id="ann-category" class="form-control">
+                  <option value="重要通知">重要通知</option>
+                  <option value="考試資訊">考試資訊</option>
+                  <option value="班級活動">班級活動</option>
+                  <option value="班務宣導">班務宣導</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">發布日期</label>
+                <input id="ann-date" type="date" class="form-control" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <label class="checkbox-row">
+                  <input id="ann-pinned" type="checkbox" /> 📌 置頂顯示在最上方
+                </label>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">公告內容</label>
+                <textarea id="ann-content" class="form-control" rows="4" placeholder="請輸入公告詳細內容..."></textarea>
+              </div>
+            </div>
+            <button id="btn-ann-save" class="btn btn-primary">💾 儲存公告</button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>📋 公告列表</h3></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>日期</th><th>分類</th><th>標題</th><th>操作</th></tr></thead>
+                <tbody id="ann-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 每日聯絡簿管理 -->
+        <section id="panel-contactbook" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3 id="cb-form-title">📝 新增 / 編輯聯絡簿</h3>
+              <button id="btn-cb-reset" class="btn btn-outline btn-sm" style="display:none;">取消編輯</button>
+            </div>
+            <input type="hidden" id="cb-edit-id" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">日期</label>
+                <input id="cb-date" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">老師小叮嚀</label>
+                <input id="cb-note" class="form-control" placeholder="例如：明天帶水彩用具、穿運動服" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">作業項目（可自由增減列）</label>
+              <div id="cb-items-editor" style="display:flex; flex-direction:column; gap:8px;"></div>
+              <button id="btn-cb-add-row" type="button" class="btn btn-soft btn-sm" style="align-self:flex-start; margin-top:8px;">➕ 新增一項作業</button>
+            </div>
+
+            <button id="btn-cb-save" class="btn btn-primary">💾 儲存聯絡簿</button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>📚 歷史聯絡簿紀錄</h3></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>日期</th><th>作業數</th><th>小叮嚀</th><th>操作</th></tr></thead>
+                <tbody id="cb-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 課表編輯器 -->
+        <section id="panel-timetable" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>📚 每週班級課表編輯器</h3>
+              <button id="btn-save-timetable" class="btn btn-primary btn-sm">💾 儲存課表</button>
+            </div>
+            <div class="timetable-wrap">
+              <table id="timetable-editor" class="timetable"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. 行事曆管理 -->
+        <section id="panel-events" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3 id="ev-form-title">➕ 新增行事曆活動</h3>
+              <button id="btn-ev-reset" class="btn btn-outline btn-sm" style="display:none;">取消編輯</button>
+            </div>
+            <input type="hidden" id="ev-edit-id" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">活動日期</label>
+                <input id="ev-date" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">類型</label>
+                <select id="ev-type" class="form-control">
+                  <option value="活動">活動</option>
+                  <option value="考試">考試</option>
+                  <option value="放假">放假</option>
+                  <option value="會議">會議 / 親師日</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">活動標題</label>
+                <input id="ev-title" class="form-control" placeholder="例如：秋季校外教學" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">補充說明</label>
+                <input id="ev-desc" class="form-control" placeholder="時間、地點或注意事項" />
+              </div>
+            </div>
+            <button id="btn-ev-save" class="btn btn-primary">💾 儲存活動</button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>📅 已登錄行程</h3></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>日期</th><th>類型</th><th>標題</th><th>操作</th></tr></thead>
+                <tbody id="ev-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. 幹部與榮譽榜 -->
+        <section id="panel-about" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>🎖️ 班級幹部名單</h3></div>
+            <div class="form-grid" style="align-items:end;">
+              <div class="form-group">
+                <label class="form-label">職務名稱</label>
+                <input id="off-role" class="form-control" placeholder="例如：班長、衛生股長" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">學生姓名</label>
+                <div style="display:flex; gap:8px;">
+                  <input id="off-name" class="form-control" placeholder="輸入姓名" style="flex:1;" />
+                  <button id="btn-off-add" class="btn btn-primary">➕ 新增</button>
+                </div>
+              </div>
+            </div>
+            <div id="off-manage-list" class="officers-grid" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>🏆 閃亮榮譽榜管理</h3></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">表揚分類</label>
+                <input id="hon-category" class="form-control" placeholder="例如：品德之星、閱讀小博士" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">得獎學生</label>
+                <input id="hon-student" class="form-control" placeholder="輸入學生姓名" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">徽章圖示</label>
+                <input id="hon-badge" class="form-control" value="🌟" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">日期</label>
+                <input id="hon-date" type="date" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">優良事蹟說明</label>
+                <input id="hon-title" class="form-control" placeholder="例如：主動協助同學並保持座位整潔" />
+              </div>
+            </div>
+            <button id="btn-hon-add" class="btn btn-primary" style="margin-bottom:16px;">➕ 新增榮譽紀錄</button>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>日期</th><th>分類</th><th>得獎者</th><th>事蹟</th><th>操作</th></tr></thead>
+                <tbody id="hon-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. 學習資源管理 -->
+        <section id="panel-resources" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3 id="res-form-title">➕ 新增學習資源 / 檔案下載</h3>
+              <button id="btn-res-reset" class="btn btn-outline btn-sm" style="display:none;">取消編輯</button>
+            </div>
+            <input type="hidden" id="res-edit-id" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">資源標題</label>
+                <input id="res-title" class="form-control" placeholder="例如：第五單元重點整理" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">分類</label>
+                <select id="res-category" class="form-control">
+                  <option value="學習單">學習單</option>
+                  <option value="考前複習">考前複習</option>
+                  <option value="班級表單">班級表單</option>
+                  <option value="線上資源">線上資源</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">檔案類型標籤</label>
+                <input id="res-type" class="form-control" placeholder="例如：PDF、Google Drive、外部網站" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">下載或網站連結 URL</label>
+                <input id="res-url" type="url" class="form-control" placeholder="https://..." />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">資源簡介</label>
+                <input id="res-desc" class="form-control" placeholder="簡短說明這份資源的內容" />
+              </div>
+            </div>
+            <button id="btn-res-save" class="btn btn-primary">💾 儲存資源</button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>📁 資源清單</h3></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>分類</th><th>標題</th><th>類型</th><th>操作</th></tr></thead>
+                <tbody id="res-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. GAS 雲端設定與安全 -->
+        <section id="panel-cloud" class="admin-panel">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>☁️ Google Apps Script (GAS) 雲端後端串接</h3>
+            </div>
+            <div class="form-group">
+              <label class="form-label">GAS 網頁應用程式網址（Web App URL）</label>
+              <input id="cloud-gas-url" class="form-control" placeholder="https://script.google.com/macros/s/xxxxxx/exec" />
+              <div class="form-help">
+                貼上後即可即時讀寫您的 Google Drive 相簿與 Google Sheets 班級資料庫！若要發布到 GitHub Pages 讓所有家長自動連線，請同步把這個網址貼進 <code>js/default-data.js</code> 的 <code>gasWebAppUrl</code> 欄位。
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <button id="btn-save-gas-url" class="btn btn-primary">💾 儲存並套用網址</button>
+              <button id="btn-test-gas" class="btn btn-secondary">🔌 測試雲端連線</button>
+              <button id="btn-clear-gas-url" class="btn btn-outline">切換回本機預覽模式</button>
+            </div>
+            <div id="gas-test-result" style="font-size:0.88rem;"></div>
+
+            <hr style="border:none; border-top:1px solid var(--border-soft); margin:20px 0;" />
+            <h4 style="margin:0 0 12px; font-family:var(--font-display);">🚀 5 分鐘免費啟用 Google Drive 雲端後端步驟</h4>
+            <div class="step-box"><strong>步驟 1：</strong>打開專案中的 <code>gas/Code.gs</code> 並複製全部程式碼。</div>
+            <div class="step-box"><strong>步驟 2：</strong>前往 <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> 建立新專案，貼上程式碼並存檔（裡面已預先填入您的資料夾 ID <code>1lzCXvsf6WniowIKYVoZB7E5g9Lq8wl0q</code>）。</div>
+            <div class="step-box"><strong>步驟 3：</strong>點右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」→ 執行身分選「<strong>我</strong>」、誰可以存取選「<strong>所有人</strong>」→ 按下部署並完成 Google 授權。</div>
+            <div class="step-box"><strong>步驟 4：</strong>複製產生的 <code>https://script.google.com/macros/s/.../exec</code> 網址貼到上方欄位並按下「測試雲端連線」即可完成！</div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>🔐 修改管理員密碼</h3></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">目前的密碼</label>
+                <input id="pw-old" type="password" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">新密碼（至少 6 碼）</label>
+                <input id="pw-new" type="password" class="form-control" />
+              </div>
+            </div>
+            <button id="btn-change-pw" class="btn btn-primary btn-sm">🔑 更新密碼</button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>💾 資料備份與還原（JSON）</h3></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="btn-export-json" class="btn btn-outline btn-sm">⬇️ 匯出班級資料 JSON</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                ⬆️ 匯入 JSON 還原
+                <input id="import-json-input" type="file" accept="application/json" style="display:none;" />
+              </label>
+              <button id="btn-reset-demo" class="btn btn-danger btn-sm">♻️ 重設為預設範例資料</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 設定相簿封面彈窗 -->
+  <div id="cover-modal" class="modal-backdrop">
+    <div class="modal-dialog" style="max-width:740px;">
+      <button id="cover-modal-close" class="modal-close">✕</button>
+      <h3 id="cover-modal-title" style="margin:0 0 14px; font-family:var(--font-display);">選擇相簿封面照片</h3>
+      <div id="cover-picker-grid" class="photo-grid" style="grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));"></div>
+    </div>
+  </div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
